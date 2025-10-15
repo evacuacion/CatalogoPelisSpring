@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+	<link rel="stylesheet" href="/styles/style.css">
+    
+</head>
+<body>
+	<header id="main-header">
+			
+				<div class="site-info">
+		            <span class="site-name">Eva Sierra</span><br>
+		            <span class="site-desc">Proyecto final</span>
+		        </div>
+				
+				<form class="search-bar" action="/pelis/catalogo" method="get">
+				    <input type="text" name="titulo" placeholder="Buscar por título">
+					<button type="submit">Buscar</button>
+				</form>
+				
+				<form class="btn-pelis" action="/pelis/mispelis" method="get">
+					<button type="submit">Peliculas Guardadas</button>
+				</form>
+				<form class="btn-pelis" action="/pelis/compartidas" method="get">
+					<button type="submit">Películas Compartidas</button>
+				</form>
+				
+				<form class="btn-salir" action="/users/logout" method="get">
+					<div style="display: flex; align-items: center;">
+						<!-- Botón de salir -->
+						<button type="submit">Log out</button>
+					</div>
+				</form>
+								
+ 
+				
+				
+
+			 
+			
+
+
+		</header><!-- / #main-header -->
+
+		    
+		    <div  class="div-resultado">
+		        <h2>Resultados de la búsqueda:</h2>
+		        <ul>
+		            <li th:if="${pelicula}">
+		                <strong th:text="${pelicula.title}"></strong> 
+		                (<span th:text="${pelicula.year}"></span>)
+						(<span th:text="${pelicula.rated}"></span>)
+		                <img th:src="${pelicula.poster}" width="100">
+		            </li>
+		        </ul>
+				<ul class="btn-option">
+					
+					<th:block th:if="${pelicula}">
+					    
+					<form th:action="@{/pelis/guardarPelicula}" method="post">
+					        <input type="hidden" name="nombre" th:value="${pelicula.title}">
+					        <input type="hidden" name="anio" th:value="${pelicula.year}">
+							<input type="hidden" name="puntuacion" th:value="${pelicula.rated}">
+					        <input type="hidden" name="poster" th:value="${pelicula.poster}">
+							<input type="hidden" name="director" th:value="${pelicula.director}">
+							<input type="hidden" name="descripcion" th:value="${pelicula.plot}">
+							<input type="hidden" name="duracion" th:value="${pelicula.runtime}">
+							
+							
+						    
+					        <button type="submit">Guardar</button>
+					    </form>
+						
+						
+						
+						
+						
+					</th:block>
+					
+				</ul>
+		    </div>
+				
+
+</body>
+
+</html>
+

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+	<link rel="stylesheet" href="/styles/style.css">
+    
+</head>
+<body>
+	<header id="main-header">
+			
+				<div class="site-info">
+		            <span class="site-name">Eva Sierra</span><br>
+		            <span class="site-desc">Proyecto final</span>
+		        </div>
+				<h2>Mis pelis</h2>
+				<form class="search-bar" action="/pelis/catalogo" method="get">
+				    <input type="text" name="titulo" placeholder="Buscar por título">
+					<button type="submit">Buscar</button>
+				</form>
+				
+				<form class="btn-pelis" action="/pelis/mispelis" method="get">
+					<button type="submit">Peliculas Guardadas</button>
+				</form>
+				<form class="btn-pelis" action="/pelis/compartidas" method="get">
+					<button type="submit">Películas Compartidas</button>
+				</form>
+				
+				
+
+				
+				<form class="btn-salir" action="/users/logout" method="get">
+				    <div style="display: flex; align-items: center;">
+				        
+				        <p th:text="${users.email}" style="margin-right: 10px;"></p>
+
+				        <!-- Botón de salir -->
+				        <button type="submit">Log out</button>
+				    </div>
+				</form>
+
+		
+		</header>
+	
+		<div th:if="${pelisCompartidas.isEmpty()}">
+		        <p>No tienes películas compartidas por otros usuarios.</p>
+		    </div>
+
+		    <div th:each="pelicula : ${pelisCompartidas}" class="pelicula-card">
+		        <img th:src="${pelicula.poster}" alt="Poster de la película">
+		        <h2 th:text="${pelicula.nombre}"></h2>
+		        <p><strong>Director:</strong> <span th:text="${pelicula.director}"></span></p>
+		        <p><strong>Año:</strong> <span th:text="${pelicula.anio}"></span></p>
+		        <p><strong>Duración:</strong> <span th:text="${pelicula.duracion}"></span></p>
+		        <p><strong>Puntuación:</strong> <span th:text="${pelicula.puntuacion}"></span></p>
+		        <p><strong>Descripción:</strong> <span th:text="${pelicula.descripcion}"></span></p>
+				<form class="eliminar" th:action="@{/pelis/borrarpelicula/{codigo}(codigo=${pelicula.codigo})}" method="get">
+													    <button type="submit">Eliminar</button>
+													 </form>
+		    </div>
+			
+
+		    <a href="/pelis/catalogo">Volver al Catálogo</a>
+	
+
+</body>
+
+</html>
+

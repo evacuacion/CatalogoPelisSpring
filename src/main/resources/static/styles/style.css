@@ -1,0 +1,230 @@
+@import "compass/css3";
+@import url(https://fonts.googleapis.com/css?family=Vibur);
+header {
+	background-color: #fdc665;
+	color: white;
+	height: 100px;
+	width: auto;
+		
+	font-family:arial;
+	font-size: 20px;
+		
+	display: flex; 
+	justify-content: space-between; 
+		        
+	padding: 10px 20px;
+	border-radius: 10px;
+	margin-bottom: 20px;
+}
+	
+.search-bar {
+	display: flex;   
+	background-color: white;
+	border-radius: 5px;
+}
+		
+.search-bar input {
+	padding: 10px;
+	border: none;
+	border-radius: 5px 0 0 5px; 
+}
+
+button {
+	padding: 10px 15px;
+	background-color: #4CAF50;
+	color: white;
+	border: none;
+	border-radius: 0 5px 5px 0; 
+	cursor: pointer;
+}
+
+.search-bar button:hover {
+	background-color: #45a049;
+}
+			
+.btn-option button{
+	padding: 10px 15px;
+	background-color: #4CAF50;
+	color: white;
+	border: none;
+	border-radius: 0 5px 5px 0; 
+	cursor: pointer;
+}			
+
+*{
+  box-sizing:border-box;
+  -moz-box-sizing:border-box;
+  -webkit-box-sizing:border-box;
+  font-family:arial;
+}
+
+body{background:#f6b442;}
+h1{
+  color:grey;
+  display: flex;
+  font-family: 'Vibur', cursive;
+  font-size: 50px;
+}
+p{
+color: red;          
+font-size: 14px;     
+margin-top: 10px;    
+text-align: center;  
+display: block;
+}
+
+.login-form{
+  width:350px;
+  padding:40px 30px;
+  background:#eee;
+  @include border-radius(4px);
+  margin:auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top:20%;
+  @include translateY(-50%);
+  	  
+  	  display: flex;
+  	  justify-content: left;  /* Centra horizontalmente */
+  	  align-items: left;  /* Centra verticalmente */
+  	  flex-direction: column
+  	  
+}
+.form-group{
+  position: relative;
+  margin-bottom:15px;
+}
+.form-control{
+  width:100%;
+  height:50px;
+  border:none;
+  padding:5px 7px 5px 15px;
+  background:#fff;
+  color:#666;
+  border:2px solid #ddd;
+  @include border-radius(10px);
+    &:focus, &:focus + .fa{
+      border-color:#10CE88;
+      color:#10CE88;
+    }
+}
+
+.form-group .fa{
+  position: absolute;
+  right:15px;
+  top:17px;
+  color:#999;
+}
+.log-status.wrong-entry {
+ @include animation( wrong-log 0.3s);
+}
+.log-status.wrong-entry .form-control, .wrong-entry .form-control + .fa {
+  border-color: #ed1c24;
+  color: #ed1c24;
+}
+.log-btn{
+  background:#0AC986;
+  display:inline-block;
+  width:100%;
+  font-size:16px;
+  height:50px;
+  color:#fff;
+  text-decoration:none;
+  border:none;
+  @include border-radius(4px);
+  cursor: pointer;
+}
+.reg-btn{
+  cursor: pointer;
+  background:#0AC986;
+  display:inline-block;
+  width:100%;
+  font-size:16px;
+  height:50px;
+  color:#fff;
+  text-decoration:none;
+  border:none;
+  @include border-radius(4px);
+}
+
+.link{
+  text-decoration:none;
+  color:#C6C6C6;
+  float:right;
+  font-size:12px;
+  margin-bottom:15px;
+  &:hover{
+    text-decoration: underline;
+    color:#8C918F;
+  }
+}
+
+@include keyframes (wrong-log) {
+  0%, 100% { left: 0px;}
+  20% , 60%{left: 15px;}
+  40% , 80%{left: -15px;}
+}
+
+.div-resultado{
+	width:100%;
+	  height:auto;
+	  padding:5px 7px 5px 15px;
+	  background:#fdc665;
+	  color:white;
+	  border:2px solid #ddd;
+	  
+}
+  
+p{
+	color: white;
+}
+
+.error{
+	color:red;
+}
+
+
+.hidden {
+  display: none;
+}
+.list-container {
+  border: 2px solid #ddd;
+  padding: 10px;
+  width: 250px;
+  background-color: #fdc665;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+}
+ul {
+ list-style: none;
+ padding: 0;
+ margin: 0;
+}
+li {
+   padding: 8px;
+   border-bottom: 1px solid #ddd;
+   cursor: pointer;
+}
+li:last-child {
+   border-bottom: none;
+}
+
+
+.star {
+	
+            font-size: 24px;
+            color: #ddd; 
+			display: inline-block
+			
+			
+        }
+        .star.filled {
+            color: black; /* Color para estrella llena */
+        }
+        .star.half {
+            color: gold;
+            background: linear-gradient(to left, gold 50%, #ddd 50%);
+            -webkit-background-clip: text;
+            text-fill-color: transparent;
+        }
